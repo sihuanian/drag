@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    background: #0e0e1a;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(224, 145, 86, 0.15);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(224, 145, 86, 0.3);
+  }
+
+  /* Firefox scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(224, 145, 86, 0.15) transparent;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 8px rgba(91, 130, 245, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 16px rgba(91, 130, 245, 0.5);
+    }
+  }
+
+  @keyframes cursor-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* VSCode-style splitters */
+.splitter-v {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+.splitter-v:hover {
+  background-color: rgba(59, 130, 246, 0.4);
+}
+.splitter-v:active {
+  background-color: rgba(59, 130, 246, 0.6);
+}
+
+.splitter-h {
+  flex-shrink: 0;
+  width: 100%;
+  height: 6px;
+  cursor: row-resize;
+  z-index: 10;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+  border-radius: 3px;
+  position: relative;
+}
+.splitter-h::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  background-color: transparent;
+}
+.splitter-h:hover {
+  background-color: rgba(59, 130, 246, 0.4);
+}
+.splitter-h:active {
+  background-color: rgba(59, 130, 246, 0.6);
+}
+
+.splitter-h-row {
+  flex-shrink: 0;
+  width: 100%;
+  height: 6px;
+  cursor: row-resize;
+  z-index: 10;
+  background-color: transparent;
+  position: relative;
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.splitter-h-row:hover {
+  background-color: rgba(91, 130, 245, 0.3);
+}
+
+.splitter-h-row:active {
+  background-color: rgba(91, 130, 245, 0.5);
+}
+
+.splitter-h-row::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  background-color: transparent;
+}
+
+/* 模块放置入场动画 */
+@keyframes module-drop-in {
+  from {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.module-drop-in {
+  animation: module-drop-in 0.25s ease-out;
+}
+
+/* 放置指示器脉冲动画 */
+@keyframes indicator-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.drop-indicator-active {
+  animation: indicator-pulse 1.2s ease-in-out infinite;
+}
